@@ -1,5 +1,7 @@
 # Gato Criativo
 
+<p align="center"><img src="docs/gato-mago.png" alt="O Gato Mago, um gato cinza e branco de chapéu de mago" width="420"></p>
+
 Mod para Minecraft (Fabric) em que um gato mago troca tempo de modo criativo por conquistas.
 
 Você escolhe com o gato uma conquista que ainda não fez, pode ser do Minecraft ou de qualquer mod instalado, cumpre ela no sobrevivência e volta pra ele carimbar o contrato. Cada conquista carimbada vale 30 minutos de criativo no seu banco de tempo. O criativo do gato serve só pra construir: o menu mostra apenas blocos de construção e não dá pra pegar itens, abrir baús, atacar nem ganhar conquistas enquanto ele estiver ligado.
