@@ -1,0 +1,7 @@
+{
+	"mod": "Farmer's Delight",
+	"excluidas": [
+		"farmersdelight:main/master_chef",
+		"farmersdelight:main/plant_all_crops"
+	]
+}

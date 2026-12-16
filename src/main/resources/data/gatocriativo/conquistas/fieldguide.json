@@ -1,0 +1,8 @@
+{
+	"mod": "Field Guide",
+	"excluidas": [
+		"fieldguide:animal_expert",
+		"fieldguide:monster_hunter",
+		"fieldguide:mushroom_collector"
+	]
+}

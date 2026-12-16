@@ -1,0 +1,6 @@
+{
+	"mod": "MoogsMineshaftsReimagined",
+	"excluidas": [
+		"mmr:all_mineshafts"
+	]
+}

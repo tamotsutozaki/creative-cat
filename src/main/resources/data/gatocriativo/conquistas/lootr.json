@@ -1,0 +1,8 @@
+{
+	"mod": "Lootr",
+	"excluidas": [
+		"lootr:all_copper",
+		"lootr:emergency_escape_hatch",
+		"lootr:social"
+	]
+}

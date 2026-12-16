@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "s": "minecraft:string",
+    "g": "minecraft:gold_ingot",
+    "n": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "s",
+    "g",
+    "n"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gatocriativo:sino_do_gato"
+  }
+}

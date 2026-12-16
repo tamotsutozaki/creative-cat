@@ -1,0 +1,122 @@
+{
+	"replace": false,
+	"values": [
+		{
+			"id": "#c:ores",
+			"required": false
+		},
+		{
+			"id": "#c:storage_blocks/diamond",
+			"required": false
+		},
+		{
+			"id": "#c:storage_blocks/emerald",
+			"required": false
+		},
+		{
+			"id": "#c:storage_blocks/gold",
+			"required": false
+		},
+		{
+			"id": "#c:storage_blocks/iron",
+			"required": false
+		},
+		{
+			"id": "#c:storage_blocks/netherite",
+			"required": false
+		},
+		{
+			"id": "#c:storage_blocks/lapis",
+			"required": false
+		},
+		{
+			"id": "#c:storage_blocks/raw_gold",
+			"required": false
+		},
+		{
+			"id": "#c:storage_blocks/raw_iron",
+			"required": false
+		},
+		{
+			"id": "#c:storage_blocks/uranium",
+			"required": false
+		},
+		{
+			"id": "#c:storage_blocks/neodymium",
+			"required": false
+		},
+		"minecraft:ancient_debris",
+		"minecraft:diamond_block",
+		"minecraft:emerald_block",
+		"minecraft:gold_block",
+		"minecraft:iron_block",
+		"minecraft:netherite_block",
+		"minecraft:lapis_block",
+		"minecraft:raw_gold_block",
+		"minecraft:raw_iron_block",
+		"minecraft:enchanting_table",
+		"minecraft:anvil",
+		"minecraft:chipped_anvil",
+		"minecraft:damaged_anvil",
+		"minecraft:beacon",
+		"minecraft:conduit",
+		"minecraft:respawn_anchor",
+		"minecraft:lodestone",
+		"minecraft:ender_chest",
+		"minecraft:heavy_core",
+		"minecraft:dragon_egg",
+		"minecraft:turtle_egg",
+		"minecraft:sniffer_egg",
+		"minecraft:frogspawn",
+		"minecraft:dried_ghast",
+		"minecraft:nether_wart",
+		"minecraft:chorus_flower",
+		"minecraft:chorus_plant",
+		"minecraft:budding_amethyst",
+		"minecraft:creaking_heart",
+		"minecraft:suspicious_sand",
+		"minecraft:suspicious_gravel",
+		"#minecraft:skulls",
+		"minecraft:tnt",
+		"minecraft:spawner",
+		"minecraft:trial_spawner",
+		"minecraft:vault",
+		"minecraft:end_portal_frame",
+		"minecraft:bedrock",
+		"minecraft:reinforced_deepslate",
+		"minecraft:command_block",
+		"minecraft:chain_command_block",
+		"minecraft:repeating_command_block",
+		"minecraft:structure_block",
+		"minecraft:structure_void",
+		"minecraft:jigsaw",
+		"minecraft:barrier",
+		"minecraft:light",
+		"minecraft:test_block",
+		"minecraft:test_instance_block",
+		{
+			"id": "alexscaves:volcanic_core",
+			"required": false
+		},
+		{
+			"id": "alexscaves:heart_of_iron",
+			"required": false
+		},
+		{
+			"id": "alexscaves:scarlet_neodymium_node",
+			"required": false
+		},
+		{
+			"id": "alexscaves:azure_neodymium_node",
+			"required": false
+		},
+		{
+			"id": "alexscaves:scarlet_neodymium_pillar",
+			"required": false
+		},
+		{
+			"id": "alexscaves:azure_neodymium_pillar",
+			"required": false
+		}
+	]
+}

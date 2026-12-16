@@ -1,0 +1,6 @@
+{
+	"mod": "MoogsNetherStructures",
+	"excluidas": [
+		"mns:nether_tour"
+	]
+}

@@ -1,0 +1,6 @@
+{
+	"mod": "MoogsMissingVillages",
+	"excluidas": [
+		"mmv:all_villages"
+	]
+}

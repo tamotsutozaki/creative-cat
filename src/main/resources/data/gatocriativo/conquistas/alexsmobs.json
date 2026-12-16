@@ -1,0 +1,7 @@
+{
+	"mod": "Alex's Mobs Continued",
+	"excluidas": [
+		"alexsmobs:alexsmobs/laviathan_four_passengers",
+		"alexsmobs:alexsmobs/transmute_1000_items"
+	]
+}

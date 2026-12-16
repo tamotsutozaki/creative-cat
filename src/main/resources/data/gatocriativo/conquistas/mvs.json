@@ -1,0 +1,6 @@
+{
+	"mod": "MoogsVoyagerStructures",
+	"excluidas": [
+		"mvs:landmarks"
+	]
+}

@@ -1,0 +1,6 @@
+{
+	"mod": "MoogsTemplesReimagined",
+	"excluidas": [
+		"mtr:all_temples"
+	]
+}

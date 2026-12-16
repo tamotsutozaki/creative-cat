@@ -1,0 +1,8 @@
+{
+	"mod": "Mielon's The Sift",
+	"excluidas": [
+		"the_sift:the_sift/certified_sifter",
+		"the_sift:the_sift/sift_slayer",
+		"the_sift:the_sift/sifters_diet"
+	]
+}

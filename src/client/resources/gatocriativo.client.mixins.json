@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "dev.gatocriativo.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CreativeModeInventoryScreenMixin",
+		"CreativeModeTabsMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

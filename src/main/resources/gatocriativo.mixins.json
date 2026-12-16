@@ -1,0 +1,18 @@
+{
+	"required": true,
+	"package": "dev.gatocriativo.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AbstractArrowMixin",
+		"ItemEntityMixin",
+		"PlayerAdvancementsMixin",
+		"ServerGamePacketListenerImplMixin",
+		"ServerPlayerMixin",
+		"compat.MochilaAcaoMixin",
+		"compat.MochilaRetirarMixin",
+		"compat.MochilaSlotMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

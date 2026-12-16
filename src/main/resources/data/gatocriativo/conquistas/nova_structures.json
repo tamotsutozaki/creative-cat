@@ -1,0 +1,15 @@
+{
+	"mod": "Dungeons and Taverns",
+	"excluidas": [
+		"nova_structures:adventure/find_all_illager_structures",
+		"nova_structures:adventure/find_all_taverns",
+		"nova_structures:adventure/find_all_wells",
+		"nova_structures:adventure/find_overworld_skull_camps",
+		"nova_structures:adventure/kill_all_minibosses",
+		"nova_structures:how_did_that_get_there",
+		"nova_structures:nether/find_nether_skeleton",
+		"nova_structures:nether/find_piglins",
+		"nova_structures:nether/find_skeleton_encampments",
+		"nova_structures:story/bookworm"
+	]
+}

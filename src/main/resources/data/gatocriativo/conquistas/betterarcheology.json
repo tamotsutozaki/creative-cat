@@ -1,0 +1,6 @@
+{
+	"mod": "Better Archeology",
+	"excluidas": [
+		"betterarcheology:all_fossils_found"
+	]
+}

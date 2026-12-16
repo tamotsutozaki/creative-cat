@@ -1,0 +1,19 @@
+{
+	"mod": "Repurposed Structures",
+	"excluidas": [
+		"repurposed_structures:abandoned_camps",
+		"repurposed_structures:ancient_cities",
+		"repurposed_structures:igloos",
+		"repurposed_structures:mansions",
+		"repurposed_structures:mineshafts",
+		"repurposed_structures:monuments",
+		"repurposed_structures:outposts",
+		"repurposed_structures:pyramids",
+		"repurposed_structures:ruins",
+		"repurposed_structures:shipwrecks",
+		"repurposed_structures:strongholds",
+		"repurposed_structures:temples",
+		"repurposed_structures:villages",
+		"repurposed_structures:witch_huts"
+	]
+}

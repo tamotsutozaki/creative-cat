@@ -1,0 +1,6 @@
+{
+	"mod": "MoogsEndStructures",
+	"excluidas": [
+		"mes:all_landmarks"
+	]
+}

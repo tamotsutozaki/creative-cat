@@ -1,0 +1,15 @@
+{
+	"mod": "Minecraft",
+	"excluidas": [
+		"minecraft:adventure/adventuring_time",
+		"minecraft:adventure/kill_all_mobs",
+		"minecraft:adventure/trim_with_all_exclusive_armor_patterns",
+		"minecraft:husbandry/balanced_diet",
+		"minecraft:husbandry/bred_all_animals",
+		"minecraft:husbandry/complete_catalogue",
+		"minecraft:husbandry/whole_pack",
+		"minecraft:nether/all_effects",
+		"minecraft:nether/all_potions",
+		"minecraft:nether/explore_nether"
+	]
+}

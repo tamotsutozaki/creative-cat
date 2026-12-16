@@ -1,0 +1,9 @@
+{
+	"mod": "Alex's Caves Continued",
+	"excluidas": [
+		"alexscaves:alexscaves/deep_one_items",
+		"alexscaves:alexscaves/dinosaurs_minecart",
+		"alexscaves:alexscaves/gummy_rings",
+		"alexscaves:alexscaves/ride_nuclear_bomb"
+	]
+}
