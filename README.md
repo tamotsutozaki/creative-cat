@@ -28,7 +28,7 @@ Você escolhe com o gato uma conquista que ainda não fez, pode ser do Minecraft
 
 O mod precisa estar instalado no servidor e em todos os jogadores.
 
-<p><img src="docs/titulos/o-sino-do-gato.png" alt="O Sino do Gato" height="60"></p>
+<p><img src="docs/titulos/sino-do-gato.png" alt="Sino do Gato" height="60"></p>
 
 <p align="center">
 <img src="docs/vitrine/sino.png" alt="Sino do Gato" width="96">
@@ -40,7 +40,7 @@ Barbante, barra de ouro e pepita de ouro, um embaixo do outro, em qualquer colun
 
 Clique com o botão direito pra tocar o sino. Na primeira vez, um gato mago aparece na sua frente. Depois disso, o sino chama o mesmo gato de onde ele estiver, inclusive de outra dimensão. Só existe um gato por mundo, e ele atende todos os jogadores.
 
-<p><img src="docs/titulos/o-gato-mago.png" alt="O Gato Mago" height="60"></p>
+<p><img src="docs/titulos/gato-mago.png" alt="Gato Mago" height="60"></p>
 
 <table align="center">
 <tr>
@@ -57,12 +57,12 @@ Clique com o botão direito pra tocar o sino. Na primeira vez, um gato mago apar
 
 Shift + clique direito alterna o gato entre sentar e esperar ou seguir você. Parado por 20 segundos, ele vira pão. Depois de um minuto parado, se for noite ou não tiver ninguém por perto, ele se espreguiça, deita de barriga pra cima e dorme, inchando a cada respiração. Clicar nele ou tocar o sino acorda ele, e o chapéu volta pro lugar.
 
-<p><img src="docs/titulos/o-contrato.png" alt="O Contrato" height="60"></p>
+<p><img src="docs/titulos/contrato.png" alt="Contrato" height="60"></p>
 
 Cada jogador tem o seu contrato com o gato: uma conquista escolhida por vez e o seu próprio banco de tempo.
 
 **1. Escolha um mod.** Clique com o botão direito no gato pra abrir o pergaminho. Ele lista o Minecraft e cada mod instalado que tem conquistas, com quantas ainda dá pra escolher.<br>
-**2. Escolha uma conquista.** Só aparecem as que você ainda não fez e que o gato oferece (veja [o que fica de fora](#o-que-fica-de-fora)).
+**2. Escolha uma conquista.** Só aparecem as que você ainda não fez e que o gato oferece (veja [Fica de fora](#fica-de-fora)).
 
 <p align="center">
 <img src="docs/vitrine/contrato-1-mods.png" alt="Pergaminho com a lista de mods" width="49%">
@@ -83,7 +83,7 @@ Cada jogador tem o seu contrato com o gato: uma conquista escolhida por vez e o 
 <img src="docs/vitrine/contrato-6-carimbo.png" alt="O gato carimbando o contrato" width="58%">
 </p>
 
-<p><img src="docs/titulos/o-criativo-do-gato.png" alt="O Criativo do Gato" height="60"></p>
+<p><img src="docs/titulos/criativo-do-gato.png" alt="Criativo do Gato" height="60"></p>
 
 **Ativar criativo**, no pergaminho, guarda o seu inventário do sobrevivência e liga o criativo. O tempo que falta aparece ao lado da barra de itens e só corre com o criativo ligado. Pra pausar, volte até o gato e clique em **Pausar criativo**: você volta ao sobrevivência com o seu inventário, e o que sobrou fica no banco.
 
@@ -110,8 +110,8 @@ Morrer no criativo ou mudar o modo de jogo por comando também encerra a sessão
 <img src="docs/vitrine/fim-2-voando.png" alt="O jogador descendo devagar depois que o tempo acabou" width="49%">
 </p>
 
-<a name="o-que-fica-de-fora"></a>
-<p><img src="docs/titulos/o-que-fica-de-fora.png" alt="O que fica de fora" height="60"></p>
+<a name="fica-de-fora"></a>
+<p><img src="docs/titulos/fica-de-fora.png" alt="Fica de fora" height="60"></p>
 
 - **Conquistas:** coleções (todos os biomas, todas as comidas…), conquistas que pedem mais de 2 jogadores e algumas piadas. Conquistas com 6 requisitos ou mais são tratadas como coleção automaticamente, inclusive as de mods que o Gato Criativo não conhece.
 - **Itens no criativo:** minérios e itens valiosos, blocos de progresso (mesa de encantamento, bigorna, sinalizador, conduíte, âncora de renascimento…), TNT, máquinas e baús de mods, ovos de spawn e afins. Baldes de água e lava, quadros, molduras, suportes de armadura, mudas e sementes são liberados.
