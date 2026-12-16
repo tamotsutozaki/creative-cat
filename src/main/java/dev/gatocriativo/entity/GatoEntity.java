@@ -5,6 +5,7 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
+import com.geckolib.animation.keyframehandler.AutoPlayingSoundKeyframeHandler;
 import com.geckolib.animation.object.PlayState;
 import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.util.GeckoLibUtil;
@@ -52,8 +53,15 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 	public static final RawAnimation IDLE = RawAnimation.begin().thenLoop(ANIM + "idle");
 	public static final RawAnimation WALK = RawAnimation.begin().thenLoop(ANIM + "walk");
 	public static final RawAnimation SIT = RawAnimation.begin().thenLoop(ANIM + "sit");
-	public static final RawAnimation LOAF = RawAnimation.begin().thenLoop(ANIM + "loaf");
-	public static final RawAnimation SLEEP = RawAnimation.begin().thenLoop(ANIM + "sleep");
+	public static final RawAnimation LOAF = RawAnimation.begin().thenPlay(ANIM + "settle").thenLoop(ANIM + "loaf");
+	public static final RawAnimation SLEEP = RawAnimation.begin().thenPlay(ANIM + "lie_down").thenLoop(ANIM + "sleep");
+	public static final RawAnimation WAKE = RawAnimation.begin().thenPlay(ANIM + "wake_up").thenLoop(ANIM + "idle");
+	/** Acordou de dia com gente por perto: levanta e volta a ser pão. */
+	public static final RawAnimation WAKE_LOAF = RawAnimation.begin().thenPlay(ANIM + "wake_up").thenPlay(ANIM + "settle")
+		.thenLoop(ANIM + "loaf");
+	/** Sem a transição: para quando o gato aparece já descansando (entrou no alcance ou o mundo carregou). */
+	public static final RawAnimation LOAF_DIRETO = RawAnimation.begin().thenLoop(ANIM + "loaf");
+	public static final RawAnimation SLEEP_DIRETO = RawAnimation.begin().thenLoop(ANIM + "sleep");
 	public static final RawAnimation CONTRACT_OPEN = RawAnimation.begin().thenPlayAndHold(ANIM + "contract_open");
 	public static final RawAnimation CONTRACT_GRANT = RawAnimation.begin().thenPlay(ANIM + "contract_grant");
 	public static final String CONTROLLER = "main";
@@ -62,6 +70,8 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 	public static final byte ACORDADO = 0, PAO = 1, DORMINDO = 2;
 	private static final int TICKS_PARA_PAO = 20 * 20;
 	private static final int TICKS_PARA_DORMIR = 20 * 60;
+	/** Duração da animação de acordar (wake_up, 1,6 s): o gato não anda enquanto ela toca. */
+	private static final int TICKS_ACORDANDO = 32;
 	/** Segura o pergaminho enquanto a tela está aberta; se o jogador sair sem fechar, guarda sozinho em 2 min. */
 	private static final int TICKS_CONTRATO_ABERTO = 20 * 120;
 	/** O carimbo dura 2,4 s; o servidor encerra a animação em 2,3 s (o pergaminho já sumiu) para o GeckoLib voltar às poses normais. */
@@ -79,6 +89,12 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 	private int seloTicks = -1;
 	private int carimboTicks;
 	private boolean sonoForcado;
+	private int acordandoTicks;
+	// só no cliente: o humor da última animação escolhida, para tocar a transição certa
+	private byte humorAnimado = -1;
+	private boolean semTransicao;
+	private int acordarAte;
+	private boolean acordouPao;
 
 	public GatoEntity(EntityType<? extends GatoEntity> type, Level level) {
 		super(type, level);
@@ -118,7 +134,8 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 
 	/** Parado de propósito: sentado, descansando ou com o contrato aberto. */
 	public boolean isOcupado() {
-		return this.isSentado() || this.getHumor() != ACORDADO || this.contratoTicks > 0 || this.carimboTicks > 0;
+		return this.isSentado() || this.getHumor() != ACORDADO || this.acordandoTicks > 0 || this.contratoTicks > 0
+			|| this.carimboTicks > 0;
 	}
 
 	public @Nullable Player getJogadorSeguido() {
@@ -234,7 +251,12 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 			humor = ACORDADO;
 		}
 		if (humor != this.getHumor()) {
+			if (this.getHumor() == DORMINDO) {
+				this.acordandoTicks = TICKS_ACORDANDO;
+			}
 			this.setHumor(humor);
+		} else if (this.acordandoTicks > 0) {
+			this.acordandoTicks--;
 		}
 	}
 
@@ -375,17 +397,29 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 	@Override
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
 		controllers.add(new AnimationController<GatoEntity>(CONTROLLER, 5, this::escolherAnimacao)
+			.setSoundKeyframeHandler(new AutoPlayingSoundKeyframeHandler<>())
 			.triggerableAnim("contract_open", CONTRACT_OPEN)
 			.triggerableAnim("contract_grant", CONTRACT_GRANT));
 	}
 
 	private PlayState escolherAnimacao(AnimationTest<GatoEntity> test) {
 		byte humor = this.getHumor();
+		if (humor != this.humorAnimado) {
+			this.semTransicao = this.humorAnimado < 0;
+			if (this.humorAnimado == DORMINDO) {
+				this.acordarAte = this.tickCount + TICKS_ACORDANDO;
+			}
+			this.acordouPao = this.humorAnimado == DORMINDO && humor == PAO;
+			this.humorAnimado = humor;
+		}
 		if (humor == DORMINDO) {
-			return test.setAndContinue(SLEEP);
+			return test.setAndContinue(this.semTransicao ? SLEEP_DIRETO : SLEEP);
 		}
 		if (humor == PAO) {
-			return test.setAndContinue(LOAF);
+			return test.setAndContinue(this.semTransicao ? LOAF_DIRETO : this.acordouPao ? WAKE_LOAF : LOAF);
+		}
+		if (this.tickCount < this.acordarAte) {
+			return test.setAndContinue(WAKE);
 		}
 		if (this.isSentado()) {
 			return test.setAndContinue(SIT);
