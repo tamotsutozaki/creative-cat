@@ -28,9 +28,10 @@ public final class ModAttachments {
 	public static final AttachmentType<Sessao> SESSAO = AttachmentRegistry.<Sessao>create(GatoCriativo.id("sessao_criativa"),
 		b -> b.persistent(Sessao.CODEC).copyOnDeath());
 
-	/** No jogador: aviso leve para o cliente mostrar o relógio do criativo (o inventário guardado não vai para o cliente). */
+	/** No jogador: aviso leve de que o criativo do gato está ligado (o inventário guardado não vai para o cliente). Vai para
+	 * todos os jogadores por perto: o dono mostra o relógio, e todos desenham a máscara, o brilho e as faíscas. */
 	public static final AttachmentType<Boolean> EM_CRIATIVO = AttachmentRegistry.<Boolean>create(GatoCriativo.id("em_criativo"),
-		b -> b.persistent(Codec.BOOL).copyOnDeath().syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.targetOnly()));
+		b -> b.persistent(Codec.BOOL).copyOnDeath().syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all()));
 
 	/** No jogador: acabou o criativo no ar; sem dano de queda até encostar no chão. */
 	public static final AttachmentType<Boolean> POUSO_SEGURO =

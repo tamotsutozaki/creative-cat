@@ -13,6 +13,7 @@ Pick an advancement you haven't done yet with the cat, from Minecraft or any ins
 - **Clock on screen:** *the time left sits next to the hotbar, with warnings at 1 minute and at 10 seconds.*
 - **Creative for building only:** *the menu shows only building blocks; chests, attacks, dropped items and advancements are locked.*
 - **Inventory kept safe:** *your inventory is stored when creative starts and comes back when you pause, die or run out of time.*
+- **Wizard Cat look:** *in the cat's creative you wear a cat mask, glow and sparkle, and other players see it too.*
 - **No fall at the end:** *if time runs out while you're flying, you float down slowly and take no damage.*
 - **One cat per world:** *the Cat Bell calls the cat from wherever it is, even from another dimension.*
 - **A cat with moods:** *it sits or follows you, turns into a loaf when idle, sleeps belly-up puffing with every breath and, every now and then, does the 67.*
@@ -99,6 +100,13 @@ The cat's creative is for building only. The menu shows nothing but building blo
 <p align="center">
 <img src="docs/screenshots/creative-3-menu.png" alt="Creative menu with building blocks only" width="49%">
 <img src="docs/screenshots/creative-4-chest.png" alt="The chest won't open in the cat's creative" width="49%">
+</p>
+
+While the cat's creative is on, you wear the Wizard Cat mask, glow even in the dark and leave a trail of golden and lilac sparkles. Everyone around can see it, and it all goes away when creative is paused or runs out. The mask doesn't take your helmet slot.
+
+<p align="center">
+<img src="docs/screenshots/creative-5-aura-day.png" alt="Player with the cat mask and sparkles, by day" width="40%">
+<img src="docs/screenshots/creative-6-aura-night.png" alt="The same player glowing at night" width="40%">
 </p>
 
 <p><img src="docs/titles/when-time-runs-out.png" alt="When Time Runs Out" height="60"></p>

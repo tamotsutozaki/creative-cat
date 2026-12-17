@@ -1,7 +1,6 @@
 package dev.gatocriativo.client;
 
 import dev.gatocriativo.rede.ConquistasDoMod;
-import dev.gatocriativo.rede.ConquistasDoMod;
 import dev.gatocriativo.rede.EstadoContrato;
 import dev.gatocriativo.registro.ModEntities;
 import net.fabricmc.api.ClientModInitializer;
@@ -16,6 +15,8 @@ public class GatoCriativoClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		EntityRenderers.register(ModEntities.GATO, GatoRenderer::new);
 		AbasDoCriativo.init();
+		AuraDoCriativo.init();
+		MascaraDoGato.init();
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, GatoCriativo.id("relogio_do_criativo"), RelogioDoCriativo::desenhar);
 		// o servidor manda o estado do contrato: abre o pergaminho ou atualiza o que já está aberto
 		ClientPlayNetworking.registerGlobalReceiver(EstadoContrato.TYPE, (estado, context) -> {

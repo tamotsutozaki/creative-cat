@@ -10,6 +10,7 @@ import dev.gatocriativo.rede.Rede;
 import dev.gatocriativo.registro.ModAttachments;
 import dev.gatocriativo.registro.ModEntities;
 import dev.gatocriativo.registro.ModItems;
+import dev.gatocriativo.registro.ModParticulas;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -32,6 +33,7 @@ public class GatoCriativo implements ModInitializer {
 		ModAttachments.init();
 		ModEntities.init();
 		ModItems.init();
+		ModParticulas.init();
 		GatoComando.registrar();
 		Rede.init();
 		ServerTickEvents.END_SERVER_TICK.register(Contratos::tick);

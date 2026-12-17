@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"CreativeModeInventoryScreenMixin",
-		"CreativeModeTabsMixin"
+		"CreativeModeTabsMixin",
+		"AvatarRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
