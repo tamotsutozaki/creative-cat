@@ -64,6 +64,7 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 	public static final RawAnimation SLEEP_DIRETO = RawAnimation.begin().thenLoop(ANIM + "sleep");
 	public static final RawAnimation CONTRACT_OPEN = RawAnimation.begin().thenPlayAndHold(ANIM + "contract_open");
 	public static final RawAnimation CONTRACT_GRANT = RawAnimation.begin().thenPlay(ANIM + "contract_grant");
+	public static final RawAnimation SIX_SEVEN = RawAnimation.begin().thenPlay(ANIM + "six_seven");
 	public static final String CONTROLLER = "main";
 
 	/** Humor calculado no servidor e sincronizado: acordado, pão (descansando) ou dormindo. */
@@ -78,6 +79,11 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 	private static final int TICKS_CARIMBO = 46;
 	/** Momentos das animações de contrato, em ticks desde o início (para os sons baterem com a imagem). */
 	private static final int TICKS_ATE_DESENROLAR = 17, TICKS_ATE_ENROLAR = 28, TICKS_ATE_GUARDAR = 44;
+	/** O 67 dura 2,6 s. Ele pode acontecer uma vez a cada vez que o gato para, entre 3 s e 17 s parado
+	 * (antes de virar pão, aos 20 s), com esta chance. */
+	private static final int TICKS_SEIS_SETE = 52;
+	private static final int SEIS_SETE_DESDE = 20 * 3, SEIS_SETE_ATE = 20 * 17;
+	private static final float CHANCE_SEIS_SETE = 0.4F;
 
 	private static final EntityDataAccessor<Boolean> DATA_SENTADO = SynchedEntityData.defineId(GatoEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Byte> DATA_HUMOR = SynchedEntityData.defineId(GatoEntity.class, EntityDataSerializers.BYTE);
@@ -90,6 +96,8 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 	private int carimboTicks;
 	private boolean sonoForcado;
 	private int acordandoTicks;
+	private int seisSeteTicks;
+	private int momentoDoSeisSete = -1;
 	// só no cliente: o humor da última animação escolhida, para tocar a transição certa
 	private byte humorAnimado = -1;
 	private boolean semTransicao;
@@ -135,7 +143,7 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 	/** Parado de propósito: sentado, descansando ou com o contrato aberto. */
 	public boolean isOcupado() {
 		return this.isSentado() || this.getHumor() != ACORDADO || this.acordandoTicks > 0 || this.contratoTicks > 0
-			|| this.carimboTicks > 0;
+			|| this.carimboTicks > 0 || this.seisSeteTicks > 0;
 	}
 
 	public @Nullable Player getJogadorSeguido() {
@@ -148,6 +156,7 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 			this.acordar();
 			return;
 		}
+		this.pararSeisSete();
 		this.sonoForcado = humor == DORMINDO;
 		this.paradoTicks = (humor == DORMINDO ? TICKS_PARA_DORMIR : TICKS_PARA_PAO) + 1;
 		this.getNavigation().stop();
@@ -156,6 +165,7 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 	}
 
 	public void acordar() {
+		this.pararSeisSete();
 		this.sonoForcado = false;
 		this.paradoTicks = 0;
 		if (this.getHumor() != ACORDADO) {
@@ -257,6 +267,33 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 			this.setHumor(humor);
 		} else if (this.acordandoTicks > 0) {
 			this.acordandoTicks--;
+		}
+		this.tickSeisSete();
+	}
+
+	/** De vez em quando, parado e acordado, o gato faz o 67 (sem som). */
+	private void tickSeisSete() {
+		if (this.seisSeteTicks > 0) {
+			if (--this.seisSeteTicks == 0) {
+				this.stopTriggeredAnim(CONTROLLER, "six_seven");
+			}
+			return;
+		}
+		if (this.paradoTicks <= 1) {
+			this.momentoDoSeisSete = this.random.nextFloat() < CHANCE_SEIS_SETE
+				? Mth.randomBetweenInclusive(this.random, SEIS_SETE_DESDE, SEIS_SETE_ATE) : -1;
+			return;
+		}
+		if (this.paradoTicks == this.momentoDoSeisSete && this.getHumor() == ACORDADO && !this.isOcupado()) {
+			this.seisSeteTicks = TICKS_SEIS_SETE;
+			this.triggerAnim(CONTROLLER, "six_seven");
+		}
+	}
+
+	private void pararSeisSete() {
+		if (this.seisSeteTicks > 0) {
+			this.seisSeteTicks = 0;
+			this.stopTriggeredAnim(CONTROLLER, "six_seven");
 		}
 	}
 
@@ -399,7 +436,8 @@ public class GatoEntity extends PathfinderMob implements GeoEntity {
 		controllers.add(new AnimationController<GatoEntity>(CONTROLLER, 5, this::escolherAnimacao)
 			.setSoundKeyframeHandler(new AutoPlayingSoundKeyframeHandler<>())
 			.triggerableAnim("contract_open", CONTRACT_OPEN)
-			.triggerableAnim("contract_grant", CONTRACT_GRANT));
+			.triggerableAnim("contract_grant", CONTRACT_GRANT)
+			.triggerableAnim("six_seven", SIX_SEVEN));
 	}
 
 	private PlayState escolherAnimacao(AnimationTest<GatoEntity> test) {
